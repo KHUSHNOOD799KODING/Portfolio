@@ -1,12 +1,13 @@
 :root {
     --bg-color: #dcdcdcd5;
     --surface-color: #d6d7d3;
-    --text-main: #0f172a;
+    /* --text-main: #0f172a; */
+    --text-main: #060641;
     --text-muted: #64748b;
     --accent: #3b82f6;
     --accent-hover: #2563eb;
     --border-color: #e2e8f0;
-    --shadow: 0 2px 5px 2px rgba(24, 24, 24, 0.5);
+    --shadow: 0 2px 8px 1px rgba(24, 24, 24, 0.5);
     --transition: all 0.3s ease;
 }
 
@@ -300,4 +301,25 @@ h2 {
     display: inline;
     margin-top: 10px;
     padding: 0;
+    border: 2px dashed #060641 ;
+}
+
+.slink{
+ display: flex;
+ justify-content: space-around;
+}
+
+.social a{
+    font-size: 20px;
+    font-weight: 800;
+    color:#3b82f6;
+}
+
+.social a:hover{
+    color: rgb(7, 16, 198);
+}
+
+.dl{
+    font-weight: 800;
+    color: purple;
 }

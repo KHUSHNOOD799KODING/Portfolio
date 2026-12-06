@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Technical skills guide covering programming, databases, cloud, DevOps and computer science fundamentals.">
+    <title>Technical Skills | Learning Guide</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0b1020;
+            --surface: #121a2d;
+            --surface2: #19243b;
+            --text: #e8edf7;
+            --muted: #a8b4ca;
+            --accent: #7c9cff;
+            --accent2: #55d6be;
+            --border: #293650;
+            --code: #080d18;
+            --shadow: 0 12px 32px rgba(0, 0, 0, .22);
+        }
+
+        [data-theme="light"] {
+            color-scheme: light;
+            --bg: #d6dde8;
+            --surface: #ebebeb;
+            --surface2: #e3e2d6;
+            --text: #121e36;
+            --muted: #455164;
+            --accent: #315fd6;
+            --accent2: #087f70;
+            --border: #d8e0ed;
+            --code: #f0f3f9;
+            --shadow: 0 10px 28px rgba(34, 52, 84, .08);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 92px
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 16px/1.7 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            transition: background .2s, color .2s
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        a:hover {
+            color: var(--accent)
+        }
+
+        button,
+        input {
+            font: inherit
+        }
+
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: color-mix(in srgb, var(--surface) 92%, transparent);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border)
+        }
+
+        .topbar-inner {
+            max-width: 1400px;
+            margin: auto;
+            padding: 12px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: .2px;
+            white-space: nowrap;
+            font-size: 30px;
+        
+        }
+
+        .brand span {
+            color: var(--accent)
+        }
+
+        .search-wrap {
+            flex: 1;
+            max-width: 560px;
+            margin-left: auto
+        }
+
+        #search {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 11px;
+            background: var(--bg);
+            color: var(--text);
+            outline: none
+        }
+
+        #search:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent)
+        }
+
+        .theme-btn {
+            border: 1px solid var(--border);
+            background: var(--surface2);
+            color: var(--text);
+            padding: 9px 13px;
+            border-radius: 11px;
+            cursor: pointer;
+            white-space: nowrap
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent)
+        }
+
+        .layout {
+            max-width: 1400px;
+            margin: auto;
+            padding: 28px 22px;
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 28px
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 82px;
+            align-self: start;
+            max-height: calc(100vh - 100px);
+            overflow: auto;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 18px
+        }
+
+        .sidebar h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--muted);
+            margin: 0 0 12px
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 7px 10px;
+            border-radius: 8px;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .sidebar a:hover {
+            background: var(--surface2);
+            color: var(--text)
+        }
+
+        main {
+            min-width: 0
+        }
+
+        .hero {
+            padding: 34px;
+            background: linear-gradient(135deg, var(--surface2), var(--surface));
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin-bottom: 24px
+        }
+
+        .eyebrow {
+            color: var(--accent2);
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px
+        }
+
+        h1 {
+            line-height: 1.15;
+            margin: 8px 0 12px
+        }
+        
+        .hero h2{
+            font-size: clamp(20px, 3vw, 26px);
+            color: burlywood;
+
+        }
+
+        .hero p {
+            max-width: 800px;
+            color: var(--muted);
+            margin: 0
+        }
+
+        .note {
+            margin-top: 18px;
+            padding: 12px 15px;
+            border-left: 3px solid var(--accent);
+            background: var(--surface);
+            border-radius: 0 10px 10px 0;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .subject {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 17px;
+            padding: 25px;
+            margin: 0 0 20px;
+            box-shadow: var(--shadow);
+            scroll-margin-top: 90px
+        }
+
+        .subject h2 {
+            font-size: 25px;
+            line-height: 1.25;
+            margin: 0 0 8px
+        }
+
+        .subject .intro {
+            color: var(--muted);
+            margin: 0 0 20px
+        }
+
+        h3 {
+            font-size: 17px;
+            margin: 22px 0 8px;
+            color: var(--accent)
+        }
+
+        h4 {
+            margin: 14px 0 5px;
+            font-size: 15px
+        }
+
+        p {
+            margin: 7px 0 12px
+        }
+
+        ul {
+            padding-left: 22px;
+            margin: 7px 0 14px
+        }
+
+        li {
+            padding: 2px 0
+        }
+
+        .grid2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px
+        }
+
+        .mini {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px
+        }
+
+        .mini h4 {
+            margin-top: 0;
+            color: var(--accent2)
+        }
+
+        code,
+        pre {
+            font-family: Consolas, Monaco, monospace
+        }
+
+        code {
+            background: var(--code);
+            padding: 2px 5px;
+            border-radius: 5px;
+            font-size: .92em
+        }
+
+        pre {
+            background: var(--code);
+            border: 1px solid var(--border);
+            padding: 15px;
+            border-radius: 11px;
+            overflow: auto;
+            color: var(--text);
+            line-height: 1.55
+        }
+
+        pre code {
+            padding: 0;
+            background: none
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 12px;
+            padding: 3px 9px;
+            border-radius: 99px;
+            background: var(--surface2);
+            color: var(--accent2);
+            margin: 3px 4px 3px 0
+        }
+
+        .backtop {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--accent);
+            font-size: 13px
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            padding: 30px 10px;
+            font-size: 13px
+        }
+
+        .empty {
+            display: none;
+            padding: 25px;
+            text-align: center;
+            color: var(--muted);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px
+        }
+
+        @media(max-width:900px) {
+            .layout {
+                grid-template-columns: 1fr
+            }
+
+            .sidebar {
+                position: static;
+                max-height: none
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 2px
+            }
+
+            .topbar-inner {
+                flex-wrap: wrap
+            }
+
+            .search-wrap {
+                order: 3;
+                flex-basis: 100%;
+                max-width: none
+            }
+
+            .brand {
+                margin-right: auto
+            }
+        }
+
+        @media(max-width:600px) {
+            .layout {
+                padding: 16px 12px
+            }
+
+            .hero {
+                padding: 23px
+            }
+
+            .subject {
+                padding: 18px
+            }
+
+            .grid2 {
+                grid-template-columns: 1fr
+            }
+
+            .topbar-inner {
+                padding: 10px 12px
+            }
+
+            .sidebar nav {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .theme-btn {
+                padding: 8px 10px
+            }
+        }
+
+
+        .back a,
+        a:focus,
+        a:active {
+
+            color: rgb(142, 0, 244);
+            text-decoration: none;
+
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="#top">TECH<span>GUIDE</span></a>
+            <div class="search-wrap"><input id="search" type="search" placeholder="Search subjects or concepts..."
+                    aria-label="Search subjects and concepts"></div>
+            <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch colour theme">☀️ Light
+                mode</button>
+        </div>
+    </header>
+    
+    <div class="layout" id="top">
+        <aside class="sidebar">
+            <h2 class="back"><a href="index.html">🔙Home Page</a></h2>
+            <h2>Topics / Contents</h2>
+            <nav id="topicNav">
+                <a href="#javascript">01 · JavaScript</a><a href="#node">02 · Node.js & Express</a>
+                <a href="#react">03 · React & Vite</a><a href="#html">04 · HTML5</a>
+                <a href="#css">05 · CSS3</a><a href="#php">06 · PHP</a>
+                <a href="#mongodb">07 · MongoDB</a><a href="#mysql">08 · MySQL</a>
+                <a href="#dsa">09 · Data Structures & Algorithms</a><a href="#linux">10 · Linux / Unix</a>
+                <a href="#gcp">11 · Google Cloud</a><a href="#aws">12 · AWS</a>
+                <a href="#oci">13 · Oracle Cloud</a><a href="#git">14 · Git & GitHub</a>
+                <a href="#actions">15 · GitHub Actions</a><a href="#python">16 · Python</a>
+                <a href="#java">17 · Java Swing</a>
+            </nav>
+        </aside>
+
+        <main>
+            <section class="hero searchable">
+                <div class="eyebrow">Personal learning reference</div>
+                <h2>Acquired Technical Skills & Core Concepts</h2>
+                <p>A structured guide to the technologies and computer-science subjects in this portfolio. Each section
+                    introduces the underlying theory, important terminology, simple examples, and where the technology
+                    is used in real applications.</p>
+                <div class="note">Learning tip: understand the concept first, then write a small program, modify it, and
+                    explain its behaviour in your own words. This page is a foundation guide, not a substitute for
+                    hands-on practice.</div>
+            </section>
+            <div class="empty" id="emptyState">No matching subject or concept found.</div>
+
+            <section class="subject searchable" id="javascript">
+                <h2>01. JavaScript</h2>
+                <p class="intro">JavaScript is a high-level programming language commonly used to make web pages
+                    interactive. It can run in browsers and, through environments such as Node.js, on servers.</p>
+                <h3>Basic theory</h3>
+                <p>A program is a set of instructions. JavaScript executes statements using values, variables,
+                    expressions, decisions, loops and functions. In a browser, it can also interact with the Document
+                    Object Model (DOM), which represents the page as objects.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Variables and data types</h4>
+                        <p><code>let</code> and <code>const</code> declare variables. Common primitive types include
+                            string, number, boolean, undefined, null, bigint and symbol. Objects and arrays hold
+                            structured data.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Operators and control flow</h4>
+                        <p>Arithmetic, comparison and logical operators form expressions. <code>if/else</code> selects a
+                            path; <code>for</code> and <code>while</code> repeat work while a condition is true.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Functions and scope</h4>
+                        <p>Functions package reusable behaviour and may accept parameters and return values. Scope
+                            determines where a variable can be accessed. Closures let a function retain access to its
+                            outer lexical scope.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Objects, arrays and methods</h4>
+                        <p>Objects store key-value properties; arrays store ordered collections. Methods are functions
+                            associated with objects. Iteration methods such as <code>map</code>, <code>filter</code> and
+                            <code>forEach</code> operate on arrays.
+                        </p>
+                    </div>
+                </div>
+                <h3>Browser programming</h3>
+                <ul>
+                    <li><b>DOM:</b> a tree-like representation of HTML that JavaScript can read and update.</li>
+                    <li><b>Events:</b> user or browser actions such as clicks, typing and form submission; event
+                        listeners respond to them.</li>
+                    <li><b>Web APIs:</b> browser-provided features such as fetch, timers, storage and location.</li>
+                </ul>
+                <h3>Asynchronous JavaScript</h3>
+                <p>Some operations take time, such as network requests. Asynchronous programming allows other work to
+                    continue rather than blocking the main flow. A Promise represents a future result;
+                    <code>async/await</code> provides readable syntax for working with promises. The event loop
+                    coordinates the call stack and queued callbacks.
+                </p>
+                <pre><code>const button = document.querySelector("button");
+
+button.addEventListener("click", () => {
+  document.querySelector("p").textContent = "Button clicked!";
+});</code></pre>
+                <h3>Where it is used</h3>
+                <p>Interactive websites, form validation, browser applications, APIs and server-side applications using
+                    Node.js.</p>
+                <span class="tag">DOM</span><span class="tag">Events</span><span class="tag">Promises</span><span
+                    class="tag">ES6+</span>
+            </section>
+
+            <section class="subject searchable" id="node">
+                <h2>02. Node.js & Express.js</h2>
+                <p class="intro">Node.js is a JavaScript runtime that executes JavaScript outside the browser.
+                    Express.js is a web framework for building HTTP servers and APIs with Node.js.</p>
+                <h3>Basic theory</h3>
+                <p>A web server listens for client requests, processes them, and sends responses. HTTP defines the
+                    request-response communication. Node.js uses an event-driven, non-blocking I/O model: it can manage
+                    many I/O operations without waiting synchronously for each one to finish.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Runtime and modules</h4>
+                        <p>Node provides the runtime, standard libraries and package ecosystem. Modules split code into
+                            reusable files. npm installs and manages packages described in <code>package.json</code>.
+                        </p>
+                    </div>
+                    <div class="mini">
+                        <h4>Express routing</h4>
+                        <p>Routes connect an HTTP method and URL to a handler, such as <code>app.get()</code> or
+                            <code>app.post()</code>. Route handlers read requests and send responses.
+                        </p>
+                    </div>
+                    <div class="mini">
+                        <h4>Middleware</h4>
+                        <p>Middleware functions run during the request-response cycle. They can parse JSON, log
+                            requests, authenticate users, serve static files or handle errors.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Authentication and sessions</h4>
+                        <p>Authentication verifies identity. Sessions keep a server-side login state, commonly
+                            identified by a cookie. Passwords should be stored as secure hashes, not plain text.</p>
+                    </div>
+                </div>
+                <h3>Request-response example</h3>
+                <pre><code>const express = require("express");
+const app = express();
+
+app.use(express.json());
+
+app.get("/api/message", (req, res) => {
+  res.json({ message: "Hello from the server" });
+});
+
+app.listen(3000);</code></pre>
+                <h3>Important concepts</h3>
+                <ul>
+                    <li><b>REST API:</b> an approach to designing web interfaces around resources and HTTP methods.</li>
+                    <li><b>Status codes:</b> 2xx success, 4xx client-side issue, 5xx server-side issue.</li>
+                    <li><b>Environment variables:</b> configuration kept outside source code, such as ports and secrets.
+                    </li>
+                    <li><b>Error handling:</b> catches failures and returns suitable responses without exposing
+                        sensitive details.</li>
+                </ul>
+                <h3>Where it is used</h3>
+                <p>Backend services, REST APIs, authentication systems, real-time applications and full-stack JavaScript
+                    projects.</p>
+            </section>
+
+            <section class="subject searchable" id="react">
+                <h2>03. React.js & Vite</h2>
+                <p class="intro">React is a JavaScript library for building user interfaces from reusable components.
+                    Vite is a development and build tool; it is not a UI framework.</p>
+                <h3>Basic theory</h3>
+                <p>React encourages a component-based approach. A page is divided into smaller components, each
+                    responsible for a part of the interface. Components receive inputs called props and can maintain
+                    changing data called state.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Components and JSX</h4>
+                        <p>A component is commonly a JavaScript function that returns JSX, a syntax extension that
+                            describes UI. Components can be composed inside other components.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Props and state</h4>
+                        <p>Props pass data from a parent to a child. State stores data that can change over time;
+                            updating state asks React to render the affected UI again.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Hooks</h4>
+                        <p>Hooks such as <code>useState</code> and <code>useEffect</code> let function components use
+                            state and synchronize with external systems. Hooks follow rules about where they may be
+                            called.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Virtual DOM and rendering</h4>
+                        <p>React calculates UI updates from component output and applies the necessary changes to the
+                            browser DOM. This is part of React's rendering model, not a separate browser DOM.</p>
+                    </div>
+                </div>
+                <h3>Small component</h3>
+                <pre><code>function Welcome({ name }) {
+  return &lt;h1&gt;Welcome, {name}!&lt;/h1&gt;;
+}</code></pre>
+                <h3>What Vite does</h3>
+                <p>Vite provides a fast development server with hot module replacement and a production build process.
+                    It bundles and optimizes application assets for deployment. React and Vite solve different problems
+                    and are often used together.</p>
+                <h3>Where it is used</h3>
+                <p>Dashboards, single-page applications, reusable UI systems and interactive front ends.</p>
+            </section>
+
+            <section class="subject searchable" id="html">
+                <h2>04. HTML5</h2>
+                <p class="intro">HTML (HyperText Markup Language) defines the structure and meaning of content on a web
+                    page. It is a markup language, not a programming language.</p>
+                <h3>Basic theory</h3>
+                <p>HTML uses elements represented by tags. Elements can contain text, attributes and other elements,
+                    forming a document tree. The browser parses this markup to construct the DOM.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Document structure</h4>
+                        <p><code>doctype</code>, <code>html</code>, <code>head</code> and <code>body</code> establish
+                            the document and its metadata/content.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Semantic elements</h4>
+                        <p><code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>,
+                            <code>article</code> and <code>footer</code> describe the role of content.
+                        </p>
+                    </div>
+                    <div class="mini">
+                        <h4>Forms</h4>
+                        <p>Inputs, labels, buttons and form attributes collect user data. Labels and suitable input
+                            types improve usability and accessibility.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Links and media</h4>
+                        <p>Anchors navigate to resources. Images, audio and video elements embed media; alternative text
+                            helps users who cannot see an image.</p>
+                    </div>
+                </div>
+                <pre><code>&lt;main&gt;
+  &lt;h1&gt;My Portfolio&lt;/h1&gt;
+  &lt;p&gt;Welcome to my website.&lt;/p&gt;
+  &lt;a href="about.html"&gt;About me&lt;/a&gt;
+&lt;/main&gt;</code></pre>
+                <h3>Important principles</h3>
+                <ul>
+                    <li>Use semantic elements according to their meaning.</li>
+                    <li>Keep heading levels logically ordered.</li>
+                    <li>Associate form labels with their controls.</li>
+                    <li>Use descriptive link text and meaningful image alt text.</li>
+                </ul>
+            </section>
+
+            <section class="subject searchable" id="css">
+                <h2>05. CSS3</h2>
+                <p class="intro">CSS (Cascading Style Sheets) controls the presentation and layout of HTML documents,
+                    including colours, spacing, typography, responsiveness and animation.</p>
+                <h3>Basic theory</h3>
+                <p>A CSS rule contains a selector and declarations. The cascade decides which declarations apply, based
+                    on origin, importance, specificity and source order. Inheritance passes some property values from
+                    parent elements to children.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Box model</h4>
+                        <p>Every element is laid out as content surrounded by padding, border and margin.
+                            <code>box-sizing:border-box</code> makes declared width include padding and border.
+                        </p>
+                    </div>
+                    <div class="mini">
+                        <h4>Selectors and specificity</h4>
+                        <p>Selectors target elements by type, class, ID, attributes or relationships. Specificity helps
+                            resolve competing rules; avoid relying on excessive <code>!important</code>.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Flexbox</h4>
+                        <p>A one-dimensional layout system for arranging items along a row or column, with alignment and
+                            spacing controls.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>CSS Grid</h4>
+                        <p>A two-dimensional layout system that controls rows and columns. Useful for page layouts,
+                            galleries and card grids.</p>
+                    </div>
+                </div>
+                <h3>Responsive design</h3>
+                <p>Responsive layouts adapt to available screen space. Fluid sizing, flexible images, Grid/Flexbox and
+                    media queries help a page work on phones, tablets and desktops.</p>
+                <pre><code>.container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}</code></pre>
+                <h3>Other concepts</h3>
+                <ul>
+                    <li><b>Positioning:</b> static, relative, absolute, fixed and sticky.</li>
+                    <li><b>Pseudo-classes:</b> states such as <code>:hover</code>, <code>:focus</code> and
+                        <code>:checked</code>.
+                    </li>
+                    <li><b>Transitions and animations:</b> control visual changes over time.</li>
+                    <li><b>Variables:</b> custom properties such as <code>--main-color</code> enable reusable design
+                        values.</li>
+                </ul>
+            </section>
+
+            <section class="subject searchable" id="php">
+                <h2>06. PHP</h2>
+                <p class="intro">PHP is a server-side scripting language widely used to generate dynamic web pages and
+                    build backend applications.</p>
+                <h3>Basic theory</h3>
+                <p>When a browser requests a PHP page, the web server runs the PHP code and sends the resulting
+                    output—often HTML or JSON—to the browser. The browser normally does not receive the server-side PHP
+                    source.</p>
+                <h3>Core concepts</h3>
+                <ul>
+                    <li><b>Variables:</b> PHP variable names begin with <code>$</code>; PHP supports strings, numbers,
+                        booleans, arrays, objects and other types.</li>
+                    <li><b>Conditions and loops:</b> <code>if</code>, <code>switch</code>, <code>for</code>,
+                        <code>while</code> and <code>foreach</code> control program flow.
+                    </li>
+                    <li><b>Functions:</b> named or anonymous reusable blocks of code.</li>
+                    <li><b>Forms:</b> submitted data can be read through request methods such as <code>$_GET</code> and
+                        <code>$_POST</code>.
+                    </li>
+                    <li><b>Sessions:</b> server-side state can be associated with a visitor using a session identifier.
+                    </li>
+                    <li><b>Database access:</b> PDO or MySQLi can connect PHP applications to databases; prepared
+                        statements help prevent SQL injection.</li>
+                </ul>
+                <pre><code>&lt;?php
+$name = "Student";
+echo "Hello, " . htmlspecialchars($name);
+?&gt;</code></pre>
+                <h3>Security basics</h3>
+                <p>Validate input, escape output for its context, use prepared statements, protect session handling and
+                    never expose database credentials in public files.</p>
+            </section>
+
+            <section class="subject searchable" id="mongodb">
+                <h2>07. MongoDB</h2>
+                <p class="intro">MongoDB is a document-oriented NoSQL database. It stores records as BSON documents, a
+                    binary representation similar in structure to JSON.</p>
+                <h3>Basic theory</h3>
+                <p>Relational databases organize data into tables and rows. MongoDB organizes data into collections and
+                    documents. Documents can contain nested objects and arrays, which can suit data whose structure
+                    varies.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Database, collection, document</h4>
+                        <p>A database contains collections; a collection contains documents. Each document normally has
+                            a unique <code>_id</code> field.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>CRUD operations</h4>
+                        <p>Create, Read, Update and Delete are the four basic data operations. MongoDB provides methods
+                            such as <code>insertOne</code>, <code>find</code>, <code>updateOne</code> and
+                            <code>deleteOne</code>.
+                        </p>
+                    </div>
+                    <div class="mini">
+                        <h4>Schema and validation</h4>
+                        <p>Documents in a collection need not all have identical fields, but applications should still
+                            define and validate expected data shapes.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Indexes and aggregation</h4>
+                        <p>Indexes can speed up suitable queries. The aggregation pipeline processes documents through
+                            stages such as filtering, grouping and sorting.</p>
+                    </div>
+                </div>
+                <pre><code>// Insert a document
+db.students.insertOne({ name: "Aman", course: "MCA" });
+
+// Find matching documents
+db.students.find({ course: "MCA" });</code></pre>
+                <h3>Embedding and referencing</h3>
+                <p>Embedding stores related information inside one document; referencing stores a link to another
+                    document. Choose based on access patterns, duplication, document growth and relationship complexity.
+                </p>
+                <h3>Where it is used</h3>
+                <p>Content platforms, product catalogues, event data, application backends and systems that benefit from
+                    flexible document structures.</p>
+            </section>
+
+            <section class="subject searchable" id="mysql">
+                <h2>08. MySQL</h2>
+                <p class="intro">MySQL is a relational database management system (RDBMS). It stores structured data in
+                    tables and uses SQL to define, query and manipulate that data.</p>
+                <h3>Basic theory</h3>
+                <p>A relational database models data as relations (tables). Rows represent records and columns represent
+                    attributes. Relationships between tables are commonly represented using keys.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Primary and foreign keys</h4>
+                        <p>A primary key uniquely identifies a row. A foreign key references a key in another table and
+                            helps enforce referential integrity.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>SQL categories</h4>
+                        <p>DDL defines structures (<code>CREATE</code>, <code>ALTER</code>); DML changes data
+                            (<code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>); DQL queries data
+                            (<code>SELECT</code>); transaction commands include <code>COMMIT</code> and
+                            <code>ROLLBACK</code>.
+                        </p>
+                    </div>
+                    <div class="mini">
+                        <h4>Joins</h4>
+                        <p>Joins combine rows from related tables. Common types include INNER JOIN, LEFT JOIN, RIGHT
+                            JOIN and CROSS JOIN.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Normalization</h4>
+                        <p>Normalization structures tables to reduce unnecessary duplication and update anomalies.
+                            Common introductory forms are 1NF, 2NF and 3NF.</p>
+                    </div>
+                </div>
+                <h3>Example query</h3>
+                <pre><code>SELECT students.name, courses.title
+FROM students
+INNER JOIN courses
+  ON students.course_id = courses.id;</code></pre>
+                <h3>Transactions and ACID</h3>
+                <p>Transactions group database operations into a logical unit. ACID describes Atomicity, Consistency,
+                    Isolation and Durability—properties that help maintain reliable transaction processing.</p>
+                <h3>Indexes</h3>
+                <p>An index is an additional data structure that can make lookups faster, at the cost of storage and
+                    extra work when indexed data changes.</p>
+            </section>
+
+            <section class="subject searchable" id="dsa">
+                <h2>09. Data Structures & Algorithms</h2>
+                <p class="intro">A data structure organizes data; an algorithm is a finite sequence of steps used to
+                    solve a problem. Together they help build correct and efficient programs.</p>
+                <h3>Basic theory</h3>
+                <p>Choosing a structure affects how efficiently data can be accessed, inserted, deleted or searched.
+                    Algorithm analysis estimates how resource use grows as input size increases.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Linear structures</h4>
+                        <p>Arrays store indexed elements; linked lists connect nodes; stacks follow LIFO (last in, first
+                            out); queues follow FIFO (first in, first out).</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Non-linear structures</h4>
+                        <p>Trees represent hierarchical relationships. Graphs represent vertices connected by edges.
+                            Hash tables map keys to values using a hash function.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Searching</h4>
+                        <p>Linear search checks items one by one. Binary search repeatedly halves a sorted search range,
+                            giving logarithmic time.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Sorting</h4>
+                        <p>Bubble, selection and insertion sort are introductory comparison sorts. Merge sort and
+                            quicksort are more efficient general-purpose approaches in many settings.</p>
+                    </div>
+                </div>
+                <h3>Time and space complexity</h3>
+                <p>Big-O notation describes an upper-bound growth class, commonly used to compare algorithm scalability.
+                    Typical examples include O(1), O(log n), O(n), O(n log n) and O(n²). Space complexity describes
+                    additional memory requirements.</p>
+                <h3>Problem-solving techniques</h3>
+                <ul>
+                    <li><b>Recursion:</b> a function solves a problem by calling itself on smaller instances, with a
+                        base case to stop.</li>
+                    <li><b>Divide and conquer:</b> split a problem, solve subproblems, then combine results.</li>
+                    <li><b>Greedy:</b> make a locally best choice at each step; correctness must be established for the
+                        problem.</li>
+                    <li><b>Dynamic programming:</b> reuse solutions to overlapping subproblems, often with memoization
+                        or tabulation.</li>
+                </ul>
+            </section>
+
+            <section class="subject searchable" id="linux">
+                <h2>10. Linux / Unix Commands</h2>
+                <p class="intro">Unix-like operating systems provide a command-line environment where users interact
+                    with files, processes and system tools through a shell.</p>
+                <h3>Basic theory</h3>
+                <p>The shell is a command interpreter. It reads commands, launches programs and connects their
+                    input/output streams. The filesystem is organized as a directory tree beginning at the root
+                    directory <code>/</code>.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Navigation and files</h4>
+                        <p><code>pwd</code> shows the current directory; <code>ls</code> lists files; <code>cd</code>
+                            changes directory; <code>mkdir</code> creates directories; <code>cp</code>, <code>mv</code>
+                            and <code>rm</code> copy, move and remove files.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Viewing and searching</h4>
+                        <p><code>cat</code>, <code>less</code> and <code>head</code> display content. <code>grep</code>
+                            searches text patterns; <code>find</code> searches directory trees.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Permissions</h4>
+                        <p>Read, write and execute permissions can be assigned to owner, group and others.
+                            <code>chmod</code> changes permissions; <code>chown</code> changes ownership.
+                        </p>
+                    </div>
+                    <div class="mini">
+                        <h4>Processes and redirection</h4>
+                        <p><code>ps</code> lists processes; <code>top</code> monitors them. <code>|</code> pipes output
+                            into another command; <code>&gt;</code> redirects output to a file.</p>
+                    </div>
+                </div>
+                <pre><code>pwd
+ls -la
+mkdir practice
+cd practice
+echo "Hello Linux" &gt; note.txt
+cat note.txt</code></pre>
+                <h3>Important concepts</h3>
+                <p>Environment variables store shell/session configuration. SSH provides encrypted remote login. Package
+                    managers install and update software. Be especially careful with destructive commands such as
+                    <code>rm -r</code> and commands run with elevated privileges.
+                </p>
+            </section>
+
+            <section class="subject searchable" id="gcp">
+                <h2>11. Google Cloud Platform (GCP)</h2>
+                <p class="intro">Google Cloud is a cloud computing platform offering infrastructure, managed services,
+                    data tools, networking, security and application hosting.</p>
+                <h3>Basic theory</h3>
+                <p>Cloud computing provides computing resources over a network. Instead of purchasing and maintaining
+                    every server, an organization can provision services on demand and scale them according to workload.
+                </p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Compute</h4>
+                        <p>Compute Engine provides virtual machines. Google Kubernetes Engine manages Kubernetes
+                            clusters. Cloud Run runs containerized applications in a managed environment.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Storage and databases</h4>
+                        <p>Cloud Storage stores objects such as files and media. Cloud SQL is a managed relational
+                            database service; Firestore is a document database.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Networking</h4>
+                        <p>Virtual Private Cloud (VPC) provides logically isolated networking. Firewall rules control
+                            traffic; load balancing distributes requests across backends.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Identity and access</h4>
+                        <p>IAM controls who can do what on which resources. The principle of least privilege means
+                            granting only the permissions needed.</p>
+                    </div>
+                </div>
+                <h3>Cloud responsibility models</h3>
+                <p>In Infrastructure as a Service, the customer manages more of the operating environment. Managed
+                    platforms and software services shift more operational responsibility to the provider. Exact
+                    responsibilities depend on the service.</p>
+                <h3>Where it is used</h3>
+                <p>Hosting applications, storing data, analytics, machine learning, scalable infrastructure and managed
+                    backend services.</p>
+            </section>
+
+            <section class="subject searchable" id="aws">
+                <h2>12. Amazon Web Services (AWS)</h2>
+                <p class="intro">AWS is Amazon's cloud platform, offering services for compute, storage, databases,
+                    networking, identity, monitoring and deployment.</p>
+                <h3>Basic theory</h3>
+                <p>AWS resources are provisioned in a cloud account and organized across Regions and Availability Zones.
+                    A Region is a geographic area; Availability Zones are isolated locations within a Region designed to
+                    improve resilience.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>EC2</h4>
+                        <p>Elastic Compute Cloud provides virtual servers called instances. Users choose instance
+                            characteristics, operating system images, storage and network settings.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>S3</h4>
+                        <p>Simple Storage Service is object storage. Data is stored as objects in buckets and can be
+                            used for files, backups, static assets and data archives.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>RDS and DynamoDB</h4>
+                        <p>RDS manages supported relational database engines. DynamoDB is a managed NoSQL key-value and
+                            document database.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>IAM and VPC</h4>
+                        <p>IAM manages identities and permissions. A VPC defines a logically isolated network with
+                            subnets, routes and security controls.</p>
+                    </div>
+                </div>
+                <h3>Deployment and operations</h3>
+                <ul>
+                    <li><b>Load balancing:</b> distributes incoming traffic across targets.</li>
+                    <li><b>Auto Scaling:</b> adjusts compute capacity according to configured conditions.</li>
+                    <li><b>CloudWatch:</b> collects metrics, logs and alarms.</li>
+                    <li><b>Shared responsibility:</b> AWS secures the cloud infrastructure; customers remain responsible
+                        for security tasks in the cloud according to the services used.</li>
+                </ul>
+                <h3>Where it is used</h3>
+                <p>Web hosting, APIs, backups, data processing, enterprise systems and globally distributed
+                    applications.</p>
+            </section>
+
+            <section class="subject searchable" id="oci">
+                <h2>13. Oracle Cloud Infrastructure (OCI)</h2>
+                <p class="intro">OCI is Oracle's cloud computing platform for infrastructure, databases, networking,
+                    storage and enterprise workloads.</p>
+                <h3>Basic theory</h3>
+                <p>OCI organizes resources inside a tenancy and compartments. Regions contain Availability Domains where
+                    available, and Fault Domains provide separation intended to reduce the impact of hardware or
+                    maintenance events.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Compute</h4>
+                        <p>Compute instances provide virtual machines or bare-metal capacity for running applications
+                            and services.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Storage</h4>
+                        <p>Block Volumes provide attachable disk storage; Object Storage stores unstructured objects;
+                            File Storage provides a managed shared filesystem.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Networking</h4>
+                        <p>VCNs are private virtual networks. Subnets, route tables, gateways and security lists or
+                            network security groups control connectivity.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Identity and compartments</h4>
+                        <p>Compartments organize resources. IAM policies define access, helping separate environments
+                            and apply least privilege.</p>
+                    </div>
+                </div>
+                <h3>Availability and resilience</h3>
+                <p>Distributing resources across appropriate fault-isolation boundaries can reduce single points of
+                    failure. A resilient design also needs backups, recovery procedures, monitoring and tested failover
+                    plans.</p>
+                <h3>Where it is used</h3>
+                <p>Enterprise applications, Oracle database workloads, cloud infrastructure, storage and hybrid-cloud
+                    environments.</p>
+            </section>
+
+            <section class="subject searchable" id="git">
+                <h2>14. Git & GitHub</h2>
+                <p class="intro">Git is a distributed version control system. GitHub is a platform for hosting Git
+                    repositories and collaborating through reviews, issues and project tools.</p>
+                <h3>Basic theory</h3>
+                <p>Version control records changes to files over time. Git stores project history as commits. Each
+                    developer can have a complete local repository, including much of its history, and exchange changes
+                    with remote repositories.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Repository and commit</h4>
+                        <p>A repository contains project files and history. A commit is a saved snapshot with a message
+                            and a reference to its parent history.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Branch and merge</h4>
+                        <p>A branch is a movable pointer to a line of development. Merging integrates changes from
+                            another branch; conflicts require a developer to resolve incompatible edits.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Staging area</h4>
+                        <p><code>git add</code> stages selected changes. <code>git commit</code> records the staged
+                            snapshot in local history.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Remote collaboration</h4>
+                        <p><code>clone</code> copies a repository; <code>fetch</code> retrieves remote updates;
+                            <code>pull</code> fetches and integrates; <code>push</code> sends local commits to a remote.
+                        </p>
+                    </div>
+                </div>
+                <pre><code>git init
+git add .
+git commit -m "Initial commit"
+git branch
+git remote add origin REPOSITORY_URL
+git push -u origin main</code></pre>
+                <h3>GitHub collaboration</h3>
+                <p>A pull request proposes changes for review before merging. Issues track tasks and bugs. Branch
+                    protection and code review help teams maintain quality.</p>
+            </section>
+
+            <section class="subject searchable" id="actions">
+                <h2>15. GitHub Actions</h2>
+                <p class="intro">GitHub Actions is an automation platform integrated with GitHub repositories. It can
+                    run workflows for testing, building, releasing and deploying software.</p>
+                <h3>Basic theory</h3>
+                <p>A workflow is an automated process defined in a YAML file, usually stored under
+                    <code>.github/workflows/</code>. Events trigger workflows; workflows contain jobs; jobs contain
+                    steps that run commands or reusable actions.
+                </p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Events</h4>
+                        <p>Triggers include <code>push</code>, <code>pull_request</code>, scheduled events and manual
+                            dispatch.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Jobs and runners</h4>
+                        <p>Jobs run on GitHub-hosted or self-hosted runners. Jobs can run in parallel or depend on other
+                            jobs.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Steps and actions</h4>
+                        <p>Steps execute shell commands or use packaged actions. Actions can be reused to set up
+                            environments, cache dependencies or deploy applications.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Secrets and permissions</h4>
+                        <p>Secrets store sensitive values for workflows. Use minimal token permissions and avoid
+                            printing secrets in logs.</p>
+                    </div>
+                </div>
+                <pre><code>name: Basic check
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Node version
+        run: node --version</code></pre>
+                <h3>CI/CD</h3>
+                <p>Continuous Integration (CI) automatically builds and tests changes. Continuous Delivery/Deployment
+                    (CD) automates preparing or releasing software. A good pipeline catches issues early and makes
+                    releases repeatable.</p>
+            </section>
+
+            <section class="subject searchable" id="python">
+                <h2>16. Python</h2>
+                <p class="intro">Python is a high-level, general-purpose programming language known for readable syntax
+                    and a large ecosystem of libraries.</p>
+                <h3>Basic theory</h3>
+                <p>Python programs are made from statements and expressions. The language supports procedural,
+                    object-oriented and functional programming styles. Indentation defines blocks of code.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>Data types and collections</h4>
+                        <p>Common types include integers, floats, strings and booleans. Lists are mutable sequences;
+                            tuples are immutable sequences; sets hold unique elements; dictionaries map keys to values.
+                        </p>
+                    </div>
+                    <div class="mini">
+                        <h4>Conditions and loops</h4>
+                        <p><code>if/elif/else</code> selects logic. <code>for</code> iterates over an iterable;
+                            <code>while</code> repeats while a condition remains true.
+                        </p>
+                    </div>
+                    <div class="mini">
+                        <h4>Functions and modules</h4>
+                        <p><code>def</code> defines functions. Modules organize reusable code, and packages group
+                            modules. <code>pip</code> installs third-party packages.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Object-oriented programming</h4>
+                        <p>Classes define objects with attributes and methods. Inheritance, encapsulation and
+                            polymorphism are common OOP concepts.</p>
+                    </div>
+                </div>
+                <h3>Exceptions and files</h3>
+                <p>Exceptions represent errors or unusual conditions. <code>try/except/finally</code> handles them. File
+                    handling reads or writes persistent data; context managers such as <code>with open(...)</code> help
+                    close files reliably.</p>
+                <pre><code>def find_largest(numbers):
+    largest = numbers[0]
+    for number in numbers:
+        if number > largest:
+            largest = number
+    return largest
+
+print(find_largest([4, 9, 2, 7]))</code></pre>
+                <h3>Where it is used</h3>
+                <p>Automation, scripting, web development, data analysis, scientific computing, machine learning and
+                    education.</p>
+            </section>
+
+            <section class="subject searchable" id="java">
+                <h2>17. Java Swing</h2>
+                <p class="intro">Java is an object-oriented, class-based programming language. Swing is a Java GUI
+                    toolkit used to create desktop interfaces such as windows, buttons, labels, text fields and menus.
+                </p>
+                <h3>Basic Java theory</h3>
+                <p>Java source code is compiled into bytecode, which runs on the Java Virtual Machine (JVM). The JVM
+                    supports platform independence where a compatible runtime is available. Java programs commonly
+                    organize code into classes and objects.</p>
+                <div class="grid2">
+                    <div class="mini">
+                        <h4>OOP foundations</h4>
+                        <p>Encapsulation groups data and methods; inheritance derives a class from another; polymorphism
+                            allows a common interface to represent different implementations; abstraction exposes
+                            essential behaviour while hiding details.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Constructors and methods</h4>
+                        <p>A constructor initializes a new object. Methods define behaviour. Overloading uses the same
+                            method name with different parameter lists; overriding replaces inherited behaviour in a
+                            subclass.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Interfaces and exceptions</h4>
+                        <p>An interface defines a contract that classes can implement. Exceptions represent error
+                            conditions and can be handled with <code>try/catch/finally</code>.</p>
+                    </div>
+                    <div class="mini">
+                        <h4>Collections</h4>
+                        <p>The Java Collections Framework provides structures such as List, Set, Queue and Map, each
+                            suited to different access and uniqueness requirements.</p>
+                    </div>
+                </div>
+                <h3>Swing fundamentals</h3>
+                <ul>
+                    <li><b>JFrame:</b> top-level application window.</li>
+                    <li><b>JPanel:</b> container used to group components.</li>
+                    <li><b>JLabel:</b> displays text or an image.</li>
+                    <li><b>JButton:</b> clickable button.</li>
+                    <li><b>JTextField:</b> single-line text input.</li>
+                    <li><b>JCheckBox:</b> independent on/off selection.</li>
+                    <li><b>Layout managers:</b> arrange components, for example FlowLayout, BorderLayout and GridLayout.
+                    </li>
+                    <li><b>Event handling:</b> listeners such as ActionListener respond to user actions.</li>
+                </ul>
+                <pre><code>JButton button = new JButton("Click");
+button.addActionListener(event -> {
+    JOptionPane.showMessageDialog(null, "Hello!");
+});</code></pre>
+                <p>Swing interface creation and updates should generally happen on the Event Dispatch Thread (EDT), so
+                    the interface remains responsive and its components are accessed safely.</p>
+            </section>
+
+            <footer>Technical Skills Learning Guide · Keep practising with small projects and explain each concept in
+                your own words.</footer>
+        </main>
+    </div>
+
+    <script>
+        (() => {
+            const root = document.documentElement;
+            const themeButton = document.getElementById("themeToggle");
+            const search = document.getElementById("search");
+            const sections = [...document.querySelectorAll(".subject")];
+            const navLinks = [...document.querySelectorAll("#topicNav a")];
+            const emptyState = document.getElementById("emptyState");
+
+            function applyTheme(theme) {
+                root.dataset.theme = theme;
+                const isDark = theme === "dark";
+                themeButton.textContent = isDark ? "☀️ Light mode" : "🌙 Dark mode";
+                themeButton.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+            }
+
+            let savedTheme = "dark";
+            try { savedTheme = localStorage.getItem("technical-guide-theme") || "dark"; } catch (error) { }
+            applyTheme(savedTheme);
+
+            themeButton.addEventListener("click", () => {
+                const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+                applyTheme(nextTheme);
+                try { localStorage.setItem("technical-guide-theme", nextTheme); } catch (error) { }
+            });
+
+            search.addEventListener("input", () => {
+                const query = search.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                sections.forEach(section => {
+                    const matches = section.textContent.toLowerCase().includes(query);
+                    section.hidden = !matches;
+                    if (matches) visibleCount++;
+                });
+
+                navLinks.forEach(link => {
+                    const target = document.querySelector(link.getAttribute("href"));
+                    link.hidden = target ? target.hidden : false;
+                });
+
+                emptyState.style.display = visibleCount === 0 ? "block" : "none";
+            });
+        })();
+    </script>
+</body>
+
+</html>

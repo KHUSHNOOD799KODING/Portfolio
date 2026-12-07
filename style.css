@@ -321,5 +321,5 @@ h2 {
 
 .dl{
     font-weight: 800;
-    color: purple;
+    color: purple !important;
 }
